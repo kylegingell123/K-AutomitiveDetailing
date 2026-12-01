@@ -3298,4 +3298,35 @@ body::before {
     .faq-item p {
         font-size: 14px;
     }
+}/* PREMIUM PRICE SELECTOR DROPDOWN */
+
+.price-selector select:not([hidden]) {
+    background: linear-gradient(145deg, #202020, #101010);
+    color: #ffffff;
+    border: 1px solid #D6B56D;
+    border-radius: 10px;
+    padding: 17px 20px;
+    font-size: 16px;
+    font-family: Georgia, serif;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.35);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.price-selector select:not([hidden]):hover,
+.price-selector select:not([hidden]):focus {
+    border-color: #F0D28A;
+    box-shadow: 0 0 14px rgba(214, 181, 109, 0.25);
+}
+
+.price-selector select option {
+    background: #171717;
+    color: #ffffff;
+    padding: 12px;
+}
+
+.price-selector select option:checked {
+    background: #D6B56D;
+    color: #080B09;
 }
