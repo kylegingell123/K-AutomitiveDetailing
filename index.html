@@ -258,12 +258,43 @@
     <p>Choose your service and vehicle to see the starting price.</p>
 
     <label for="package-choice">Choose Your Service</label>
-    <select id="package-choice">
-        <option value="">Select a package</option>
-        <option value="Interior Detailing">Interior Detailing</option>
-        <option value="Exterior Detailing">Exterior Detailing</option>
-        <option value="Full Detailing">Full Detailing</option>
-    </select>
+    <div class="premium-select" id="premium-package-select">
+        <select id="package-choice" class="premium-select-native" aria-hidden="true" tabindex="-1">
+            <option value="">Select a package</option>
+            <option value="Interior Detailing">Interior Detailing</option>
+            <option value="Exterior Detailing">Exterior Detailing</option>
+            <option value="Full Detailing">Full Detailing</option>
+        </select>
+
+        <button type="button"
+                class="premium-select-trigger"
+                id="package-select-trigger"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-controls="package-select-options">
+            <span id="package-select-value">Select a package</span>
+            <span class="premium-select-chevron" aria-hidden="true"></span>
+        </button>
+
+        <div class="premium-select-menu"
+             id="package-select-options"
+             role="listbox"
+             aria-label="Choose your detailing service"
+             hidden>
+            <button type="button" class="premium-select-option" role="option" data-value="">
+                Select a package
+            </button>
+            <button type="button" class="premium-select-option" role="option" data-value="Interior Detailing">
+                Interior Detailing
+            </button>
+            <button type="button" class="premium-select-option" role="option" data-value="Exterior Detailing">
+                Exterior Detailing
+            </button>
+            <button type="button" class="premium-select-option" role="option" data-value="Full Detailing">
+                Full Detailing
+            </button>
+        </div>
+    </div>
 
     <label>Choose Your Vehicle</label>
 
@@ -827,6 +858,65 @@ function updatePrice() {
         </small>
     `;
 }
+
+// PREMIUM CUSTOM SERVICE DROPDOWN
+const premiumSelect = document.getElementById("premium-package-select");
+const premiumTrigger = document.getElementById("package-select-trigger");
+const premiumMenu = document.getElementById("package-select-options");
+const premiumValue = document.getElementById("package-select-value");
+const premiumOptions = premiumMenu.querySelectorAll(".premium-select-option");
+
+function closePremiumMenu() {
+    premiumMenu.hidden = true;
+    premiumTrigger.setAttribute("aria-expanded", "false");
+    premiumSelect.classList.remove("is-open");
+}
+
+function openPremiumMenu() {
+    premiumMenu.hidden = false;
+    premiumTrigger.setAttribute("aria-expanded", "true");
+    premiumSelect.classList.add("is-open");
+}
+
+premiumTrigger.addEventListener("click", function () {
+    if (premiumMenu.hidden) {
+        openPremiumMenu();
+    } else {
+        closePremiumMenu();
+    }
+});
+
+premiumOptions.forEach(option => {
+    option.addEventListener("click", function () {
+        packageChoice.value = this.dataset.value;
+        premiumValue.textContent = this.textContent.trim();
+
+        premiumOptions.forEach(item => {
+            item.classList.remove("is-selected");
+            item.setAttribute("aria-selected", "false");
+        });
+
+        this.classList.add("is-selected");
+        this.setAttribute("aria-selected", "true");
+
+        closePremiumMenu();
+        packageChoice.dispatchEvent(new Event("change", { bubbles: true }));
+        premiumTrigger.focus();
+    });
+});
+
+document.addEventListener("click", function (event) {
+    if (!premiumSelect.contains(event.target)) {
+        closePremiumMenu();
+    }
+});
+
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && !premiumMenu.hidden) {
+        closePremiumMenu();
+        premiumTrigger.focus();
+    }
+});
 
 packageChoice.addEventListener("change", updatePrice);
 vehicleChoice.addEventListener("change", updatePrice);
